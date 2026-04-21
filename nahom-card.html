@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nahom Yacob</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f2ee;
+    --card: #ffffff;
+    --text: #1a1814;
+    --muted: #8a8480;
+    --accent: #c8a96e;
+    --accent-light: #f0e8d8;
+    --border: #e8e2d9;
+    --shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow), 0 0 0 1px var(--border);
+    animation: fadeUp 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(160deg, #1a1814 0%, #2e2a25 100%);
+    padding: 36px 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.15) 0%, transparent 70%);
+  }
+
+  .header::after {
+    content: 'NY';
+    position: absolute;
+    bottom: -10px; right: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 90px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: -4px;
+    pointer-events: none;
+  }
+
+  .avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #a07840);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 16px;
+    border: 2px solid rgba(200,169,110,0.4);
+  }
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.3px;
+    line-height: 1.1;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: var(--accent);
+    margin-top: 6px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-pill {
+    display: inline-block;
+    margin-top: 14px;
+    background: rgba(200,169,110,0.15);
+    border: 1px solid rgba(200,169,110,0.3);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* Exchange button */
+  .actions {
+    padding: 20px 20px 8px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-exchange {
+    flex: 1;
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-exchange:hover { background: #333; transform: translateY(-1px); }
+
+  .btn-save {
+    width: 48px; height: 48px;
+    background: var(--accent-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    flex-shrink: 0;
+  }
+  .btn-save:hover { background: #e8dcc8; transform: translateY(-1px); }
+  .btn-save svg { width: 18px; height: 18px; stroke: var(--accent); }
+
+  /* Links */
+  .links {
+    padding: 8px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .link-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s, transform 0.15s, box-shadow 0.2s;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .link-item:hover {
+    border-color: var(--accent);
+    background: #fff;
+    transform: translateX(3px);
+    box-shadow: var(--shadow);
+  }
+
+  .link-item:nth-child(1) { animation-delay: 0.1s; }
+  .link-item:nth-child(2) { animation-delay: 0.15s; }
+  .link-item:nth-child(3) { animation-delay: 0.2s; }
+  .link-item:nth-child(4) { animation-delay: 0.25s; }
+
+  .link-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .link-icon.phone   { background: #e8f5e9; }
+  .link-icon.ig      { background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7); }
+  .link-icon.email   { background: #e3f2fd; }
+  .link-icon.web     { background: #fff3e0; }
+
+  .link-text { flex: 1; min-width: 0; }
+  .link-label { font-size: 13px; font-weight: 500; color: var(--text); }
+  .link-sub   { font-size: 11.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .link-arrow { color: var(--muted); font-size: 16px; transition: color 0.2s; }
+  .link-item:hover .link-arrow { color: var(--accent); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 12px 20px 24px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.8px;
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="header">
+    <div class="avatar">NY</div>
+    <div class="name">Nahom Yacob</div>
+    <div class="tagline">Photographer · Dallas, TX</div>
+    <span class="tag-pill">Photography</span>
+  </div>
+
+  <div class="actions">
+    <button class="btn-exchange">Let's Connect</button>
+    <div class="btn-save" title="Save contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="links">
+
+    <a href="tel:2142837683" class="link-item">
+      <div class="link-icon phone">📱</div>
+      <div class="link-text">
+        <div class="link-label">Text</div>
+        <div class="link-sub">+1 (214) 283-7683</div>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="https://www.instagram.com/ny_.lenses/" target="_blank" class="link-item">
+      <div class="link-icon ig" style="font-size:0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="link-label">Instagram</div>
+        <div class="link-sub">instagram.com/ny_.lenses</div>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a href="mailto:ny.lenses1@gmail.com" class="link-item">
+      <div class="link-icon email">✉️</div>
+      <div class="link-text">
+        <div class="link-label">Email</div>
+        <div class="link-sub">ny.lenses1@gmail.com</div>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+  </div>
+
+  <div class="footer">ny_.lenses</div>
+
+</div>
+</body>
+</html>
